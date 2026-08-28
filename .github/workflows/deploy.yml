@@ -5,6 +5,8 @@ on:
     branches:
       - main
       - master
+    paths-ignore:
+      - README.md
   workflow_dispatch:
 
 permissions:
@@ -57,3 +59,34 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  update-readme:
+    name: Update README Live Site URL
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync live site URL in README
+        id: sync
+        run: |
+          chmod +x .github/scripts/update-readme-live-url.sh
+          RESULT=$(.github/scripts/update-readme-live-url.sh README.md)
+          echo "$RESULT"
+          if echo "$RESULT" | grep -q "^updated$"; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push README
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs: update live site URL [skip ci]"
+          git push

@@ -2,15 +2,13 @@
 
 Personal portfolio website for **Mintesino Tamene**, a Full Stack Developer based in Addis Ababa, Ethiopia. Built with React, Vite, and Tailwind CSS.
 
-## Live site
+## Live Site
 
-This project deploys to **GitHub Pages** via GitHub Actions. After deployment, the site is available at:
+<!-- LIVE_SITE_START -->
 
-```text
-https://<github-username>.github.io/<repository-name>/
-```
+🌐 [View Live Portfolio](https://mintekoo.github.io/react-tailwind-personal-portfolio-main/)
 
-Find the exact URL under **Settings → Pages** in this repository.
+<!-- LIVE_SITE_END -->
 
 ## Features
 
@@ -85,7 +83,7 @@ Never commit `.env` or `.env.local` to the repository.
 
 ## Deployment
 
-This project deploys automatically to **GitHub Pages** on every push to `main` or `master`.
+This project deploys automatically to **GitHub Pages** on every push to `main` or `master`. The **Live Site** link at the top of this README is synced automatically after each successful deployment.
 
 See [DEPLOYMENT.md](./DEPLOYMENT.md) for the full CI/CD pipeline details and one-time GitHub setup steps.
 
