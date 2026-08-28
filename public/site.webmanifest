@@ -1,0 +1,17 @@
+{
+  "name": "Mintesino Tamene | Portfolio",
+  "short_name": "MT Portfolio",
+  "description": "Full Stack Developer portfolio — Laravel, React.js, Node.js, and AI integrations.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f1418",
+  "theme_color": "#20b2a6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
