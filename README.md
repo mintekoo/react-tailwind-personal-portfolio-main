@@ -2,7 +2,15 @@
 
 Personal portfolio website for **Mintesino Tamene**, a Full Stack Developer based in Addis Ababa, Ethiopia. Built with React, Vite, and Tailwind CSS.
 
-**Live site:** [mintekoo.github.io/PORTFOLIO](https://mintekoo.github.io/PORTFOLIO/)
+## Live site
+
+This project deploys to **GitHub Pages** via GitHub Actions. After deployment, the site is available at:
+
+```text
+https://<github-username>.github.io/<repository-name>/
+```
+
+Find the exact URL under **Settings → Pages** in this repository.
 
 ## Features
 
@@ -30,9 +38,9 @@ Personal portfolio website for **Mintesino Tamene**, a Full Stack Developer base
 
 ### Installation
 
+Clone this repository from GitHub (**Code → Clone**), then:
+
 ```bash
-git clone https://github.com/mintekoo/PORTFOLIO.git
-cd PORTFOLIO
 npm ci
 ```
 
@@ -52,9 +60,16 @@ npm run build
 npm run preview
 ```
 
+To test the production build with a GitHub Pages project-site base path:
+
+```bash
+GITHUB_ACTIONS=true GITHUB_PAGES=true GITHUB_REPOSITORY=<username>/<repository-name> npm run build
+npm run preview
+```
+
 ## Environment Variables
 
-Copy `.env.example` to `.env.local` and fill in your EmailJS credentials if you want the contact form to work:
+Copy [`.env.example`](./.env.example) to `.env.local` and fill in your EmailJS credentials if you want the contact form to work:
 
 ```bash
 cp .env.example .env.local
@@ -81,6 +96,7 @@ src/
 ├── components/     # Reusable UI components
 ├── layout/         # Navbar, Footer
 ├── sections/       # Page sections (Hero, About, Projects, etc.)
+├── utils/          # Helpers (e.g. assetUrl for GitHub Pages paths)
 ├── App.jsx
 ├── main.jsx
 └── index.css

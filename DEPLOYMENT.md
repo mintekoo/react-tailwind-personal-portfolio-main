@@ -28,10 +28,12 @@ No secrets or tokens are required for standard GitHub Pages deployment from the 
 
 | Repository type | Example repo name | Live URL |
 |---|---|---|
-| Project site | `PORTFOLIO` | `https://<username>.github.io/PORTFOLIO/` |
+| Project site | `my-portfolio` | `https://<username>.github.io/my-portfolio/` |
 | User/organization site | `<username>.github.io` | `https://<username>.github.io/` |
 
 The Vite `base` path is set automatically during CI based on the repository name.
+
+Static assets in `public/` must be referenced in React code via `assetUrl()` from `src/utils/assetUrl.js`, which prepends `import.meta.env.BASE_URL`. Hardcoded root paths such as `/hero-bg.jpg` will break on GitHub Pages project sites.
 
 ## Local verification
 
@@ -47,12 +49,14 @@ To preview a production build locally:
 npm run preview
 ```
 
-To simulate the GitHub Pages base path for a project site named `PORTFOLIO`:
+To simulate the GitHub Pages base path for a project site locally:
 
 ```bash
-GITHUB_ACTIONS=true GITHUB_PAGES=true GITHUB_REPOSITORY=your-user/PORTFOLIO npm run build
+GITHUB_ACTIONS=true GITHUB_PAGES=true GITHUB_REPOSITORY=<username>/<repository-name> npm run build
 npm run preview
 ```
+
+The `<repository-name>` segment must match the GitHub repository name. During CI, this value is supplied automatically from `GITHUB_REPOSITORY`.
 
 ## Environment variables
 

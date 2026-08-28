@@ -1,12 +1,13 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+import { assetUrl } from "@/utils/assetUrl";
 
 const projects = [
   {
     title: "FutureX Admin & Backend",
     description:
       "Backend infrastructure and admin panel for the FutureX educational platform, enabling content management, user tracking, and analytics for thousands of students with role-based access and real-time monitoring.",
-    image: "/projects/project1.png",
+    image: "projects/project1.png",
     tags: ["Node.js", "React.js", "MySQL", "JWT", "CI/CD"],
     link: "https://play.google.com/store/apps/details?id=com.inspireethiopia.net.futurexappversion2",
     github: "https://github.com/mintekoo",
@@ -15,7 +16,7 @@ const projects = [
     title: "Adinas Car Rent",
     description:
       "Backend and admin dashboard for managing vehicles, bookings, drivers, and users with role-based access and real-time fleet management.",
-    image: "/projects/project2.png",
+    image: "projects/project2.png",
     tags: ["Next.js", "Node.js", "MySQL", "REST APIs"],
     link: "https://adinascarrent.com/",
     github: "https://github.com/mintekoo",
@@ -24,7 +25,7 @@ const projects = [
     title: "AI Career Coach",
     description:
       "Full-stack AI-powered career coaching platform with dynamic onboarding, role-based routing, and serverless background tasks.",
-    image: "/projects/project3.png",
+    image: "projects/project3.png",
     tags: ["Next.js", "Prisma", "PostgreSQL", "Clerk", "Inngest"],
     link: "https://ai-career-coach-snowy.vercel.app/",
     github: "https://github.com/mintekoo/Ai-Career-Coach",
@@ -33,7 +34,7 @@ const projects = [
     title: "Healthcare Patient Management",
     description:
       "Full-stack healthcare appointment system with real-time booking, SMS notifications, admin dashboard, and Appwrite backend integration.",
-    image: "/projects/project4.png",
+    image: "projects/project4.png",
     tags: ["Next.js", "TypeScript", "Appwrite", "Tailwind CSS"],
     link: "https://github.com/mintekoo/A-Healthcare-Hatient-Management-System",
     github: "https://github.com/mintekoo/A-Healthcare-Hatient-Management-System",
@@ -42,7 +43,7 @@ const projects = [
     title: "Realtime Chat Application",
     description:
       "Full-stack real-time chat app with dynamic messaging via Socket.io, JWT authentication, Zustand state management, and Cloudinary integration.",
-    image: "/projects/project1.png",
+    image: "projects/project1.png",
     tags: ["MongoDB", "Express", "React", "Socket.io", "JWT"],
     link: "https://github.com/mintekoo/Chat-App-MERN",
     github: "https://github.com/mintekoo/Chat-App-MERN",
@@ -51,7 +52,7 @@ const projects = [
     title: "E-Commerce Platform",
     description:
       "E-commerce website with user login, product listing, shopping cart, admin panel, and mobile-first responsive design with optimized backend.",
-    image: "/projects/project2.png",
+    image: "projects/project2.png",
     tags: ["Laravel", "Blade", "MySQL", "PHP"],
     link: "https://github.com/mintekoo/E-Commerce",
     github: "https://github.com/mintekoo/E-Commerce",
@@ -90,7 +91,7 @@ export const Projects = () => {
             >
               <div className="relative overflow-hidden aspect-video">
                 <img
-                  src={project.image}
+                  src={assetUrl(project.image)}
                   alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
